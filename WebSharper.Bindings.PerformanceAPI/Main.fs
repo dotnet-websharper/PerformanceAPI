@@ -229,6 +229,7 @@ module Definition =
 
         let PerformanceObserverOptions =
             Class "PerformanceObserver.Options"
+            |> WithTSType "PerformanceObserverInit"
             |+> Static [
                 ObjectConstructor (
                     (!|PerformanceEntryType)?entryTypes * !?T<bool>?buffered * !?DOMHighResTimeStamp?durationThreshold
@@ -239,6 +240,7 @@ module Definition =
             ]
         let PerformanceObserverEntryList =
             Class "PerformanceObserver.EntryList"
+            |> WithTSType "PerformanceObserverEntryList"
             |+> Instance [
                 "getEntries" => T<unit> ^-> !|PerformanceEntry
                 "getEntriesByType" => T<string>?name ^-> !|PerformanceEntry
@@ -267,6 +269,7 @@ module Definition =
     
         let PerformanceMeasureOptions =
             Class "Performance.MeasureOptions"
+            |> WithTSType "PerformanceMeasureOptions"
             |+> Static [
                 ObjectConstructor (
                     !?T<obj>?detail * !?DOMHighResTimeStamp?start * !?DOMHighResTimeStamp?duration * !?DOMHighResTimeStamp?``end``
@@ -274,12 +277,14 @@ module Definition =
             ]
         let PerformanceMarkOptions =
             Class "Performance.MarkOptions"
+            |> WithTSType "PerformanceMarkOptions"
             |+> Static [
                 ObjectConstructor(
                     !?T<obj>?detail * !?DOMHighResTimeStamp?startTime
                 )
             ]
         Class "performance"
+        |> WithTSType "Performance"
         |> WithSourceName "Performance"
         |=> Nested [PerformanceMeasureOptions; PerformanceMarkOptions]
         |+> Instance [
